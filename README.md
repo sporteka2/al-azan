@@ -64,7 +64,7 @@ Apks released on GitHub are per CPU architecture, if you don't know which one to
 
 Requirements:
 
-* Node >= 16
+* Node >= 18
 * Android SDK
 * Yarn
 

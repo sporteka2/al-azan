@@ -17,7 +17,11 @@ import {LocationDetail} from '@/store/calculation';
 
 const clipboardCoordsRegex = /\s*([-\d.]+)[\s°NS]*[,| ]{1}\s*([-\d.]+)[\s°EW]*/;
 
-function isValidCoords(num: number) {
+function isValidLatitude(num: number) {
+  return num >= -90 && num <= 90;
+}
+
+function isValidLongitude(num: number) {
   return num >= -180 && num <= 180;
 }
 
@@ -59,8 +63,8 @@ export const LocationCoordinates = memo(function LocationCoordinates({
           if (
             !isNaN(parsedLat) &&
             !isNaN(parsedLong) &&
-            isValidCoords(parsedLat) &&
-            isValidCoords(parsedLong)
+            isValidLatitude(parsedLat) &&
+            isValidLongitude(parsedLong)
           ) {
             onLocationSelected({long: parsedLong, lat: parsedLat});
           }
